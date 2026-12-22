@@ -1,5 +1,4 @@
 # Delta Parallel Robot - Trajectory Planning
-------
 
 <p align="center">
   <a href="https://doi.org/10.48550/arXiv.2612.33169">
