@@ -1,32 +1,48 @@
-# Delta Parallel Robot - Trajectory Planning
+# Delta Robot Classic Motion Planning
 
-<p align="center">
-  <a href="https://doi.org/10.48550/arXiv.2612.33169">
-    <img src="https://zenodo.org/badge/DOI/10.48550/arXiv.2612.33169.svg" alt="DOI">
-  </a>
-</p>
+</br>
+
+<table>
+<thead>
+<tr>
+<th align="left" width="1500">Paper</th>
+<th align="center" width="650">DOI / Link</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Delta Robot Trajectory Planning Experimental Study for Positional Accuracy</td>
+<td align="center"><a href="https://doi.org/10.48550/arXiv.2612.33169">10.48550/arXiv.2612.33169</a></td>
+</tr>
+<tr>
+<td align="left">Experimental Study on The Pick-and-Place Operation of a 3-DOF Delta Robot</td>
+<td align="center"><a href="https://doi.org/10.1109/ICEE59167.2023.10334699">10.1109/ICEE59167.2023.10334699</a></td>
+</tr>
+<tr>
+<td align="left">Generating a General Culturing Microorganism Pattern Using a Delta Robot</td>
+<td align="center"><a href="https://doi.org/10.1109/ICRoM60803.2023.10412424">10.1109/ICRoM60803.2023.10412424</a></td>
+</tr>
+<tr>
+<td align="left">Experimental Study on Automated Pipette Filling Using Delta Robot</td>
+<td align="center"><a href="https://doi.org/10.1016/j.slast.2026.100495">10.1016/j.slast.2026.100495</a></td>
+</tr>
+<tr>
+<td align="left">Experimental Study on Autonomous Food Packaging with the Delta Robot</td>
+<td align="center"><a href="https://doi.org/10.1109/ICEE63041.2024.10667740">10.1109/ICEE63041.2024.10667740</a></td>
+</tr>
+</tbody>
+</table>
+
+</br>
 
 ![delta_robot_urdf](https://raw.githubusercontent.com/ArthasMenethil-A/Delta-Robot-Trajectory-Planning/main/raw_images/delta_robot_urdf.PNG)
 
-Overview: 
-- [Introduction](#section-introduction)
-- [Theoretical Analysis of Trajectory Plannig Methods](#section-trajectory-planning)
-    - point-to-point trajectory planning  
-        - 3-4-5 interpolating polynomial
-        - 4-5-6-7 interpolating polynomial
-        - Point-to-Point Trapezoidal method
-    - multi-point trajectory planning
-        - Higher Order Polynomials
-        - Cubic-Spline
-        - Improved Cubic-Spline
-        - Multi-point Trapezoidal
-    - Visual Results 
-- [Experimental Implementation](#section-experimental-implementation)
-- [References](#section-references)
 
-<a name="section-introduction"></a>
-## 1 - Introduction
-------
+
+
+
+# Introduction
+
 <ins>**History**</ins> 
 
 Delta Parallel Robots (DPR) are part of the third generation of industrial robots, have evolved since the 1950s. Their parallel kinematic structure and high-speed capabilities make them ideal for precise tasks, particularly in pick-and-place operations. This repository studies trajectory planning for DPRs, focusing on smooth motion for the End-Effector while minimizing deviations [1].
