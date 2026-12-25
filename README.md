@@ -35,7 +35,7 @@
 
 </br>
 
-![delta_robot_urdf](https://raw.githubusercontent.com/ArthasMenethil-A/Delta-Robot-Trajectory-Planning/main/raw_images/delta_robot_urdf.PNG)
+<img width=100% src="https://github.com/user-attachments/assets/32e4ef1f-4870-423b-8cbf-5aeb140903ba" />
 
 
 
@@ -43,9 +43,7 @@
 
 # Introduction
 
-<ins>**History**</ins> 
-
-Delta Parallel Robots (DPR) are part of the third generation of industrial robots, have evolved since the 1950s. Their parallel kinematic structure and high-speed capabilities make them ideal for precise tasks, particularly in pick-and-place operations. This repository studies trajectory planning for DPRs, focusing on smooth motion for the End-Effector while minimizing deviations [1].
+Delta Robots are part of the third generation of industrial robots, have evolved since the 1950s. Their parallel kinematic structure and high-speed capabilities make them ideal for precise tasks, particularly in pick-and-place operations. This repository studies trajectory planning for Delta Robots, focusing on smooth motion for the End-Effector while minimizing deviations [1].
 
 </br>
 
@@ -459,25 +457,32 @@ https://github.com/ArthasMenethil-A/Delta-Robot-Trajectory-Planning/assets/69509
 
 https://github.com/ArthasMenethil-A/Delta-Robot-Trajectory-Planning/assets/69509720/b941c628-c7fa-4237-bbe9-e208a2699d5c
 
-<a name="section-experimental-implementation"></a>
-## 3 - Experimental Implementation
-------
-In this section I'll be implementing the theories studied in the previous section on the Delta Parallel Robot developed at the [Human and Robot Interaction Laboratory - University of Tehran](https://taarlab.com/). The code of controlling the Delta Parallel Robot can be found in [This Link](https://github.com/ArthasMenethil-A/Delta-Robot-Trajectory-Planning/tree/main/Research/Experimental%20Control)
+# Experimental Tests and Implementation
 
-![285589538-140d367c-5eec-4489-b82d-ee53d1928131](https://github.com/ArthasMenethil-A/Delta-Robot-Trajectory-Planning/assets/69509720/bbb83b9f-8481-4c98-9988-98b24bf3ba7c)
+In this section I'll be implementing the theories studied in the previous section on the Delta Parallel Robot developed at the [Human and Robot Interaction Laboratory - University of Tehran](https://taarlab.com/). The code of controlling the Delta Robot can be found in [Delta-Robot-Motion-Planning-Method-Comparison GitHub Repository](https://github.com/Arvin-Mohammadi/Delta-Robot-Motion-Planning-Method-Comparison)
 
-<a name="section-references"></a>
-## References
-------
-[1] doi: /10.1007/978-3-030-03538-9 23 </br>
-[2] doi: 10.32629/jai.v5i1.505 </br>
-[3] doi: 10.1109/CRC.2017.38 </br>
-[4] doi: 10.3390/app9214491 </br>
-[5] doi: 10.1007/s00170-019-04421-7 </br>
-[6] doi: 10.3390/app12168145 </br>
-[7] Research of Trajectory Planning for Delta Parallel Robots, 2013 International Conference on Mechatronic Sciences, Electric Engineering and Computer (MEC) </br>
-[8] doi: 10.1007/s11786-012-0123-8 </br>
-[9] Fundamentals of Robotic Mechanical Systems Theory, Methods, and Algorithms, Fourth Edition by Jorge Angeles </br>
-[10] Trajectory Planning for Automatic Machines and Robots by Luigi Biagiotti, Claudio Melchiorri
+<img width=100% src="https://github.com/user-attachments/assets/3f053764-adb5-4d55-b09b-8528485f63a3" />
 
+<br>
 
+# References
+
+- [From the Unimate to the Delta Robot](https://www.researchgate.net/publication/329590080_From_the_Unimate_to_the_Delta_Robot_The_Early_Decades_of_Industrial_Robotics_Proceedings_of_the_2018_HMM_IFToMM_Symposium_on_History_of_Machines_and_Mechanisms)
+
+- [Trajectory Planning and Execution of Delta Robot](https://www.front-sci.com/journal/article?doi=10.32629/jai.v5i1.505)
+
+- [Trajectory Planning for Delta Robot Based on Lamé Curve](https://ieeexplore.ieee.org/document/8328303)
+
+- [Quintic Pythagorean-Hodograph Curves Based Trajectory Planning for Delta Robot](https://www.mdpi.com/2076-3417/9/21/4491)
+
+- [An improved PSO Algorithm For Time-Optimal Trajectory Planning of Delta Robot](https://www.researchgate.net/publication/337039844_An_improved_PSO_algorithm_for_time-optimal_trajectory_planning_of_Delta_robot_in_intelligent_packaging)
+
+- [Optimal Time–Jerk Trajectory Planning for Delta Parallel Robot Based on Improved Butterfly Optimization Algorithm](https://www.mdpi.com/2076-3417/12/16/8145)
+
+- [Research of Trajectory Planning for Delta Robots](https://ieeexplore.ieee.org/document/6885171)
+
+- [Trajectory Planning in Robotics](https://www.deepdyve.com/lp/springer-journals/trajectory-planning-in-robotics-0apnpnNTcJ)
+
+- Fundamentals of Robotic Mechanical Systems by Jorge Angeles
+
+- Trajectory Planning for Automatic Machines and Robots by Luigi Biagiotti
