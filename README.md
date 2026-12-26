@@ -41,11 +41,15 @@
 
 # Introduction
 
+</br>
+
 Delta Robots are part of the third generation of industrial robots, have evolved since the 1950s. Their parallel kinematic structure and high-speed capabilities make them ideal for precise tasks, particularly in pick-and-place operations. This repository studies trajectory planning for Delta Robots, focusing on smooth motion for the End-Effector while minimizing deviations. The trajectory-planning problem of a DPR can be tackled using various algorithms such as 5th and 7th order polynomials, Cubic Splines, Higher Order polynomials, 4th, 6th, and 7th order B-Spline, Lame’s Curve, Pythagorean-Hodograph Curves, Particle Swarm Optimization (PSO), Trapezoidal, and etc. Efficient trajectory planning is vital for DPRs successfuly managing their tasks. Smooth paths for the End-Effector (EE) while respecting jerk constraints ensure precise movement, avoiding mechanical stress. Our ambition is to find a good path generated for different applications. 
 
 </br>
 
 # Point-to-Point Movement with 5th Degree Polynomial
+
+</br>
 
 <img width=50% align="right" alt="345 method" src="https://github.com/user-attachments/assets/8f2676b5-5947-43c7-85c4-e6705c08fa42" />
 
@@ -77,6 +81,8 @@ This representation allows for smooth and controlled joint variable interpolatio
 
 # Point-to-Point Movement with 7th Degree Polynomial
 
+</br>
+
 <img width=50% align="right" alt="4567 method" src="https://github.com/user-attachments/assets/c6299a8d-b362-4ac4-be42-33c5e35cc994" />
 
 If we consider $\theta^I$ and $\theta^F$ to be the given initial and final values of the joint variable, and w ewant to interpolate the values in between, the 4-5-6-7 interpolating polynomial can be employed. The formula below represents the interpolation: 
@@ -106,6 +112,8 @@ The result of this method is shown in the figure below. As explained, the advant
 </br>
 
 # Trapezoidal Method
+
+</br>
 
 <img width=50% align="right" alt="trapezoidal_ptp" src="https://github.com/user-attachments/assets/3853ca48-7d29-4b79-a14d-6e1f89da96a8" />
 
@@ -191,6 +199,8 @@ I wish it was as easy as this though. since we have three motors we have to sync
 
 # Higher Order Polynomials
 
+</br>
+
 <img width=50% align="right" alt="higher order polynomial method" src="https://github.com/user-attachments/assets/84b28a29-564a-48d1-8eea-e97dc97accdf" />
 
 Remember how in the 4-5-6-7 interpolating polynomial we used a 7th order polynomial to constraint the jerk, acceleration, velocity and position of two points? In theory we can do that with any number of points. say we have $n+1$ points to interlpolate, and we also have the following constraints:
@@ -240,6 +250,8 @@ The method is implemented in the function `higher_order_poly_3pt`
 </br>
 
 # Cubic-Spline
+
+</br>
 
 <img width=50% align="right" alt="cubic spline method" src="https://github.com/user-attachments/assets/4c5617bf-37b8-4471-833f-1f33da136358" />
 
@@ -340,6 +352,8 @@ Thus we have the velocities and the problem is solved. (for more details go to r
 
 # Smooth Cubic spline 
 
+</br>
+
 first method: intial and final zero acceleration. for more control over the start and finishing points we can use 4-th order polynomial for the start and finishing points. so instead of using n polynomials with an order of 3, we'll use n-2 polynomials with order of 3 and two polynmials with an order of 4. the first and final polynomials so to speak. This will give us two more constants hence, we can apply two more constraints. 
 
 second method: smooth acceleration curve. Another way of imporvemnt is to use p=4 altogether. this requires that the calculations be re-done in a similar manner to the previous section. of course one of the polynomials have to be p=5. either first or last polynomial so to speak. because the number of constrains we want for $n+1$ points are: 
@@ -354,6 +368,8 @@ second method: smooth acceleration curve. Another way of imporvemnt is to use p=
 that adds up to $5n+1$ constants. and since if we have n polynomials with the order of 4, we're going to get $5n$ constants. in order to add a constant, we can just put one of the polynomials a 5-th order. 
 
 # Experimental Tests and Implementation
+
+</br>
 
 In this section I'll be implementing the theories studied in the previous section on the Delta Parallel Robot developed at the [Human and Robot Interaction Laboratory - University of Tehran](https://taarlab.com/). The code of controlling the Delta Robot can be found in [Delta-Robot-Motion-Planning-Method-Comparison GitHub Repository](https://github.com/Arvin-Mohammadi/Delta-Robot-Motion-Planning-Method-Comparison)
 
@@ -382,6 +398,8 @@ In this section I'll be implementing the theories studied in the previous sectio
 </br>
 
 # References
+
+</br>
 
 - [From the Unimate to the Delta Robot](https://www.researchgate.net/publication/329590080_From_the_Unimate_to_the_Delta_Robot_The_Early_Decades_of_Industrial_Robotics_Proceedings_of_the_2018_HMM_IFToMM_Symposium_on_History_of_Machines_and_Mechanisms)
 
