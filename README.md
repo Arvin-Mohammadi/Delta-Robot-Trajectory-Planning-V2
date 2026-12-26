@@ -395,7 +395,7 @@ In this section I'll be implementing the theories studied in the previous sectio
 </table>
 </br>
 
-<img width=100% src="https://github.com/user-attachments/assets/3f053764-adb5-4d55-b09b-8528485f63a3" />
+<img width=96% src="https://github.com/user-attachments/assets/3f053764-adb5-4d55-b09b-8528485f63a3" />
 
 </br>
 
