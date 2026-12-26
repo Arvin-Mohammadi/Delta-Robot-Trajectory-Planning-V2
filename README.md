@@ -47,6 +47,8 @@ Delta Robots are part of the third generation of industrial robots, have evolved
 
 # Point-to-Point Movement with 5th Degree Polynomial
 
+<img width=50% align="right" alt="345 method" src="https://github.com/user-attachments/assets/8f2676b5-5947-43c7-85c4-e6705c08fa42" />
+
 Trajectory planning generates a time-based sequence of values, respecting the imposed constraints, to specify the position and orientation of the EE at any given time. Point-to-Point Trajectory Planning refers to the process of generating smooth and coordinated paths that involves moving from a starting point to a single target location. When interpolating between given initial and final values of the joint variable $\theta^I$ and $\theta^F$ respectively, the following can be employed:
 
 $$\theta(t) = \theta^I + (\theta^F - \theta^I)s(\tau)$$
@@ -69,19 +71,13 @@ Thus, the polynomial takes the form:
 
 $$s(\tau) = 6\tau^5 - 15\tau^4 + 10\tau^3$$
 
-This representation allows for smooth and controlled joint variable interpolation, satisfying the prescribed constraints [9].
-
-![345 method](https://github.com/ArthasMenethil-A/Delta-Robot-Trajectory-Planning/blob/main/raw_images/345%20method.png)
-
-<ins>**Discussion:**</ins>
-
-One significant drawback is the lack of explicit constraints on jerk, which refers to the rate of change of acceleration. The absence of jerk constraints can result in undesirable mechanical stress and instability, particularly at the start and end points of the trajectory where jerk values may be unbounded. The code can be found in the [path planning file](https://github.com/ArthasMenethil-A/Delta-Robot-Trajectory-Planning/blob/main/python/path_planning_ptp.py) in the function `point_to_point_345`
+This representation allows for smooth and controlled joint variable interpolation, satisfying the prescribed constraints. One significant drawback is the lack of explicit constraints on jerk, which refers to the rate of change of acceleration. The absence of jerk constraints can result in undesirable mechanical stress and instability, particularly at the start and end points of the trajectory where jerk values may be unbounded. The code can be found in the path planning file in the function `point_to_point_345`
 
 </br>
 
-#### 4-5-6-7 Interpolating Polynomial
-------
-<ins>**Math:**</ins> 
+# Point-to-Point Movement with 7th Degree Polynomial
+
+<img width=50% align="right" alt="4567 method" src="https://github.com/user-attachments/assets/c6299a8d-b362-4ac4-be42-33c5e35cc994" />
 
 If we consider $\theta^I$ and $\theta^F$ to be the given initial and final values of the joint variable, and w ewant to interpolate the values in between, the 4-5-6-7 interpolating polynomial can be employed. The formula below represents the interpolation: 
 
@@ -92,7 +88,6 @@ In this formula, $\tau$ represents the normalized time $(\tau = \frac{t}{T})$, w
 $$s(\tau) = a\tau^7 + b\tau^6 + c\tau^5 + d\tau^4 + e\tau^3 + f\tau^2 + g\tau + h$$
 
 The constraints for the path generated using this method include setting the initial and final position, velocity, acceleration, and jerk. By incorporating the following conditions:
-
 
 $$s(0) = 0, s^\prime(0) = 0, s^{\prime\prime}(0) = 0, s^{\prime\prime\prime}(0) = 0$$
 
@@ -106,20 +101,13 @@ As a result, the polynomial will take the form [9]:
 
 $$s(\tau) = -20\tau^7 + 70\tau^6 - 84\tau^5 + 35\tau^4$$
 
-The result of this method is shown in the figure below. As explained, the advantage of this method compared to 3-4-5 interpolating polynomial is that the jerk is bounded at the initial and final points.
-
-![4567 method](https://raw.githubusercontent.com/ArthasMenethil-A/Delta-Robot-Trajectory-Planning/main/raw_images/4567%20method.png)
-
-<ins>**Discussion:**</ins> 
-
-The 4-5-6-7 interpolating polynomial offers an improvement over the 3-4-5 interpolating polynomial by incorporating higher-order terms.
-The code can be found in the [path planning file](https://github.com/ArthasMenethil-A/Delta-Robot-Trajectory-Planning/blob/main/python/path_planning_ptp.py) in the function `point_to_point_4567`
+The result of this method is shown in the figure below. As explained, the advantage of this method compared to 3-4-5 interpolating polynomial is that the jerk is bounded at the initial and final points. The 4-5-6-7 interpolating polynomial offers an improvement over the 3-4-5 interpolating polynomial by incorporating higher-order terms. The code can be found in the path planning file in the function `point_to_point_4567`
 
 </br>
 
-#### Trapezoidal method
-------
-<ins>**Math:**</ins>:
+# Trapezoidal Method
+
+<img width=50% align="right" alt="trapezoidal_ptp" src="https://github.com/user-attachments/assets/3853ca48-7d29-4b79-a14d-6e1f89da96a8" />
 
 Like the previous methods, the goal here is to basically use a trapezoidal diagram as a way to interpolate the velocity profile between the values of $\theta^I$ and $\theta^F$. In this instance we call them $p$ and $p_0$. The trapezoidal diagram is defined as the following formula:
 
@@ -152,38 +140,65 @@ $$
 
 Since $v_{max}$ is given to us as a limitation of our DPR, we use that value to calculate acceleration. 
 
-
 $$v_{max} = a.t_{t=\frac{1}{3} T} \rightarrow a = \frac{3v_{max}}{T}$$
 
-Implementing this sequence with a Python script, we can get the results show as below [10]: 
-
-![trapezoidal_ptp](https://raw.githubusercontent.com/ArthasMenethil-A/Delta-Robot-Trajectory-Planning/main/raw_images/trapezoidal_ptp.png)
-
-<ins>**Discussion:**</ins>:
-
-This method has the same problem of 3-4-5 method, but instead of start and finishing point, the problem is at $T/3$ and $2T/3$.
-The code can be found in the [path planning file](https://github.com/ArthasMenethil-A/Delta-Robot-Trajectory-Planning/blob/main/python/path_planning_ptp.py) in the function `trapezoidal_ptp`
+Implementing this sequence with a Python script. This method has the same problem of 3-4-5 method, but instead of start and finishing point, the problem is at $T/3$ and $2T/3$. The code can be found in the path planning file in the function `trapezoidal_ptp`
 
 </br>
 
-### 2.2 - Multi-Point Trajectory Planning
-------
-Multi-Point Trajectory Planning involves generating a path that include multiple target locations. 
+<img width=100% alt="trapezoidal through a sequence of points" src="https://github.com/user-attachments/assets/5a147460-9041-4594-a492-c15b55e2e9ed" />
 
 </br>
 
-#### Higher Order Polynomials
-------
-<ins>**Math**</ins>
+We talked about the trapezoidal method in one of the point-to-point methods, but now we want to use it as a multi-point method. we already know about the 3 phases in trapezoidal. Assume that we want to use point-to-point interpolation on multiple points. What's the problem with that? it's the fact that the end effector will stop at all of the points that we want to hit. meaning if we define our points as $P_0, ..., P_n$, and we use point-to-point trajectory planning to go from $P_0$ to $P_1$ and from $P_1$ to $P_2$ and so on and so forth, the end effector will stop at each of the points (in some cases that might be what we want to do but in most cases that highly inefficient). but for now let's implement this for point-to-point trapezoidal. our first goal is to implement something like the figure (a) from the two diagrams about (Reference for picture is ref [10] - Part 3.2.4) - Hence the trapezoidal will reduce to a trianlge for us to hit the max velocity and then immediately enter the deceleration phase. the calculation will look like: 
+
+$$
+\ddot{p} = a(t) = 
+\begin{cases}
+  a & 0 \leq t < T/2 \\
+  -a & T/2 \leq t \leq T
+\end{cases}
+$$
+
+$$
+\dot{p} = v(t) = 
+\begin{cases}
+  at & 0 \leq t < T/2 \\
+  -at & T/2 \leq t \leq T
+\end{cases}
+$$
+
+$$
+p(t) = 
+\begin{cases}
+  a\frac{t^2}{2} + p_0 & 0 \leq t < T/2 \\
+  \left[v_{max} \frac{t}{2} - 0.5v(t)(T-t)\right] + p_0 & T/2 \leq t \leq T
+\end{cases}
+$$
+
+But since $v_{max} = \frac{T}{2}a$ and $p_{final} = v_{max}\times \frac{T}{2} + p_0$ and we're given the values for $a, p_{fina}, p_0$ with these two equations values for $T$ and $v_{max}$ can be found
+
+$$
+\begin{cases}
+  T = \sqrt{(p_{final} - p_0)\frac{4}{a}} \\
+  v_{max} = a \frac{T}{2}
+\end{cases}
+$$
+
+I wish it was as easy as this though. since we have three motors we have to synchronize them first and then we can generate the velocity profile.
+
+</br>
+
+# Higher Order Polynomials
+
+<img width=50% align="right" alt="higher order polynomial method" src="https://github.com/user-attachments/assets/84b28a29-564a-48d1-8eea-e97dc97accdf" />
 
 Remember how in the 4-5-6-7 interpolating polynomial we used a 7th order polynomial to constraint the jerk, acceleration, velocity and position of two points? In theory we can do that with any number of points. say we have $n+1$ points to interlpolate, and we also have the following constraints:
 - initial and final velocity equals zero
 - initial and final acceleration equals zero
 - initial and final jerk equals zero
 
-this means we'll be having $n+7$ overall conditions ($n+1$ points and 6 above conditions) that can be interpolated through a $n+6$th-order polynomial. Let's solve an example for a 3-point polynomial (which will have us solving an 8th-order polynomial to solve) 
-
-let's say we have the polynomial as: 
+this means we'll be having $n+7$ overall conditions ($n+1$ points and 6 above conditions) that can be interpolated through a $n+6$th-order polynomial. Let's solve an example for a 3-point polynomial (which will have us solving an 8th-order polynomial to solve). Let's say we have the polynomial as: 
 
 $$ q(\tau) = a_8\tau^8 + \dots + a_1\tau + a_0 $$ 
 
@@ -214,20 +229,20 @@ $$
 \end{cases}
 $$
 
-![higher oder polynomial method](https://raw.githubusercontent.com/ArthasMenethil-A/Delta-Robot-Trajectory-Planning/main/raw_images/higher%20order%20polynomial%20method.png)
-
-<ins>**Discussion**</ins>
-
 Using this method isn't all that appreciated anyways because for the larger numder of points we'll have some problems. Here are some of those problems listed: 
 * **Less Sensitivity to Data Perturbations:** High-degree polynomials are highly sensitive to changes in data points. Even small adjustments in the input data can significantly affect the resulting polynomial.
 * **Avoiding Overfitting:** High-degree polynomials can lead to overfitting the data, capturing noise rather than the underlying trend.
 * **Numerical Efficiency:** Solving systems of equations involving high-degree polynomials can be computationally expensive and may lead to numerical issues. In contrast, solving cubic splines is relatively efficient and numerically stable.
 * **Local Control:** adding or removing a point in this method of high-order polynomial means recalculating the whole path instead of just one segment.
 
-The method is implemented in [this file](https://github.com/ArthasMenethil-A/Delta-Robot-Trajectory-Planning/blob/main/python/path_planning_mltp.py) in the function `higher_order_poly_3pt`
+The method is implemented in the function `higher_order_poly_3pt`
 
-#### Cubic-Spline
-------
+</br>
+
+# Cubic-Spline
+
+<img width=50% align="right" alt="cubic spline method" src="https://github.com/user-attachments/assets/4c5617bf-37b8-4471-833f-1f33da136358" />
+
 When provided with $n+1$ points, it is feasible to construct a unique interpolating polynomial of degree $n$. However, as the number of points increases, the computational burden becomes heavier. To address this, an alternative approach is to utilize n polynomials of degree $p$ instead. The selection of $p$ is based on the desired level of continuity for the spline. For instance, if one aims to achieve continuity of velocities and accelerations at the time instances $t_k$, where the transition between two consecutive segments takes place, a cubic polynomial with degree $p=3$ can be assumed.
 
 $$q(t) = a_0 + a_1t + a_2t^2 + a_3t^3$$
@@ -245,10 +260,10 @@ By adopting this approach, it becomes essential to calculate four coefficients f
 * The periodic conditions for velocity and acceleration
 * The continuity of jerk 
 
-#### We assume assigned initial and final velocities
-
 For given the points of $(t_k, q_k)$ for $k=0, ..., n$ we'll want to calculate: 
+
 $$s(t) = \lbrace q_k(t), t\in[t_k, t_{k+1}], k=0, ..., n-1 \rbrace$$
+
 $$q_k(t) = a_{k0} + a_{k1}(t-t_k) + a_{k2}(t-t_k)^2 + a_{k3}(t-t_k)^3$$
 
 The conditions will be: 
@@ -262,11 +277,7 @@ $$
 \end{cases} 
 $$
 
-#### solution 
-
-The coefficient $a_{k,i}$ can be computed with the following steps: 
-
-if we consider each velocity at time $t_k$ to be known:
+The coefficient $a_{k,i}$ can be computed with the following steps. if we consider each velocity at time $t_k$ to be known:
 
 $$
 \begin{cases}
@@ -288,9 +299,7 @@ $$
 \end{cases}
 $$
 
-But this is for when the velocities of the points are known, which they are not (except the initial and final points). So the velocities have to be calculated, in this instance we use the continuity conditions of acceleration: 
-
-Velocities can be found with a matrix of $v = A^{-1}c$. Where: 
+But this is for when the velocities of the points are known, which they are not (except the initial and final points). So the velocities have to be calculated, in this instance we use the continuity conditions of acceleration. Velocities can be found with a matrix of $v = A^{-1}c$. Where: 
 
 $$
 A = 
@@ -327,19 +336,14 @@ $$
 
 Thus we have the velocities and the problem is solved. (for more details go to reference [10] Chapter 4.4). The implementation of this problem is coded in [this python file](https://github.com/ArthasMenethil-A/Delta-Robot-Trajectory-Planning/blob/main/python/path_planning_mltp.py) and the results are: 
 
-![Cubic spline method](https://raw.githubusercontent.com/ArthasMenethil-A/Delta-Robot-Trajectory-Planning/main/raw_images/cubic%20spline%20method.png)
+</br>
 
-#### Improved Cubic spline 
-------
-**[RESEARCH](https://github.com/ArthasMenethil-A/Delta-Robot-Trajectory-Planning/blob/main/Research/Improved%20Cubic%20Spline/README.md)**
+# Smooth Cubic spline 
 
-**first method: intial and final zero acceleration**
+first method: intial and final zero acceleration. for more control over the start and finishing points we can use 4-th order polynomial for the start and finishing points. so instead of using n polynomials with an order of 3, we'll use n-2 polynomials with order of 3 and two polynmials with an order of 4. the first and final polynomials so to speak. This will give us two more constants hence, we can apply two more constraints. 
 
-for more control over the start and finishing points we can use 4-th order polynomial for the start and finishing points. so instead of using n polynomials with an order of 3, we'll use n-2 polynomials with order of 3 and two polynmials with an order of 4. the first and final polynomials so to speak. This will give us two more constants hence, we can apply two more constraints. 
+second method: smooth acceleration curve. Another way of imporvemnt is to use p=4 altogether. this requires that the calculations be re-done in a similar manner to the previous section. of course one of the polynomials have to be p=5. either first or last polynomial so to speak. because the number of constrains we want for $n+1$ points are: 
 
-**second method: smooth acceleration curve**
-
-Another way of imporvemnt is to use p=4 altogether. this requires that the calculations be re-done in a similar manner to the previous section. of course one of the polynomials have to be p=5. either first or last polynomial so to speak. because the number of constrains we want for $n+1$ points are: 
 - $2n$ constraints for the positions
 - $n-1$ constraints for the velocity continuity
 - $n-1$ constraints for the acceleration continuity
@@ -349,70 +353,33 @@ Another way of imporvemnt is to use p=4 altogether. this requires that the calcu
 
 that adds up to $5n+1$ constants. and since if we have n polynomials with the order of 4, we're going to get $5n$ constants. in order to add a constant, we can just put one of the polynomials a 5-th order. 
 
-First Method: Setting initial and final acceleration to zero
-Second Method: [Continous Jerk Profile](https://github.com/ArthasMenethil-A/Delta-Robot-Trajectory-Planning/blob/main/Research/Improved%20Cubic%20Spline/README.md)
-
-#### Multi-Point Trapezoidal
-------
-![Trapezoidal through a sequence of points](https://github.com/ArthasMenethil-A/Delta-Robot-Trajectory-Planning/assets/69509720/725a87c9-7c0f-4fbd-94d2-5bf5696a4dca)
-
-We talked about the trapezoidal method in one of the point-to-point methods, but now we want to use it as a multi-point method. we already know about the 3 phases in trapezoidal. Assume that we want to use point-to-point interpolation on multiple points. What's the problem with that? it's the fact that the end effector will stop at all of the points that we want to hit. meaning if we define our points as $P_0, ..., P_n$, and we use point-to-point trajectory planning to go from $P_0$ to $P_1$ and from $P_1$ to $P_2$ and so on and so forth, the end effector will stop at each of the points (in some cases that might be what we want to do but in most cases that highly inefficient). but for now let's implement this for point-to-point trapezoidal. our first goal is to implement something like the figure (a) from the two diagrams about (Reference for picture is ref [10] - Part 3.2.4) - Hence the trapezoidal will reduce to a trianlge for us to hit the max velocity and then immediately enter the deceleration phase. the calculation will look like: 
-
-$$
-\ddot{p} = a(t) = 
-\begin{cases}
-  a & 0 \leq t < T/2 \\
-  -a & T/2 \leq t \leq T
-\end{cases}
-$$
-
-
-$$
-\dot{p} = v(t) = 
-\begin{cases}
-  at & 0 \leq t < T/2 \\
-  -at & T/2 \leq t \leq T
-\end{cases}
-$$
-
-$$
-p(t) = 
-\begin{cases}
-  a\frac{t^2}{2} + p_0 & 0 \leq t < T/2 \\
-  \left[v_{max} \frac{t}{2} - 0.5v(t)(T-t)\right] + p_0 & T/2 \leq t \leq T
-\end{cases}
-$$
-
-But since $v_{max} = \frac{T}{2}a$ and $p_{final} = v_{max}\times \frac{T}{2} + p_0$ and we're given the values for $a, p_{fina}, p_0$ with these two equations values for $T$ and $v_{max}$ can be found
-
-$$
-\begin{cases}
-  T = \sqrt{(p_{final} - p_0)\frac{4}{a}} \\
-  v_{max} = a \frac{T}{2}
-\end{cases}
-$$
-
-I wish it was as easy as this though. since we have three motors we have to synchronize them first and then we can generate the velocity profile.
-
-### 2.3 - Visualizing The Theoretical Results
------- 
-3D Animation for results of the sampled data of generated trajectories.
-
-#### 4-5-6-7 interpolating polynomial 
-
-https://github.com/ArthasMenethil-A/Delta-Robot-Trajectory-Planning/assets/69509720/5d727f31-c0f7-4de2-ac1f-8201ebe33d0e
-
-#### cubic spline results
-
-https://github.com/ArthasMenethil-A/Delta-Robot-Trajectory-Planning/assets/69509720/b941c628-c7fa-4237-bbe9-e208a2699d5c
-
 # Experimental Tests and Implementation
 
 In this section I'll be implementing the theories studied in the previous section on the Delta Parallel Robot developed at the [Human and Robot Interaction Laboratory - University of Tehran](https://taarlab.com/). The code of controlling the Delta Robot can be found in [Delta-Robot-Motion-Planning-Method-Comparison GitHub Repository](https://github.com/Arvin-Mohammadi/Delta-Robot-Motion-Planning-Method-Comparison)
 
+</br>
+
+<table>
+<tbody>
+<tr>
+<td align="center" style="width: 48%;">
+  <video src="https://github.com/ArthasMenethil-A/Delta-Robot-Trajectory-Planning/assets/69509720/5d727f31-c0f7-4de2-ac1f-8201ebe33d0e" controls style="width: 100%;"></video>
+</td>
+<td align="center" style="width: 48%;">
+  <video src="https://github.com/ArthasMenethil-A/Delta-Robot-Trajectory-Planning/assets/69509720/b941c628-c7fa-4237-bbe9-e208a2699d5c" controls style="width: 100%;"></video>
+</td>
+</tr>
+<tr>
+<td align="center">4-5-6-7 Interpolating Polynomial</td>
+<td align="center">Cubic Spline Results</td>
+</tr>
+</tbody>
+</table>
+</br>
+
 <img width=100% src="https://github.com/user-attachments/assets/3f053764-adb5-4d55-b09b-8528485f63a3" />
 
-<br>
+</br>
 
 # References
 
