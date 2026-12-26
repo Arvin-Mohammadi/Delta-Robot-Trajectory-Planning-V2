@@ -1,4 +1,4 @@
-# Delta Robot Classic Motion Planning
+# Delta Robot Motion Planning
 
 </br>
 
@@ -37,66 +37,17 @@
 
 <img width=100% src="https://github.com/user-attachments/assets/32e4ef1f-4870-423b-8cbf-5aeb140903ba" />
 
-
-
-
+</br>
 
 # Introduction
 
-Delta Robots are part of the third generation of industrial robots, have evolved since the 1950s. Their parallel kinematic structure and high-speed capabilities make them ideal for precise tasks, particularly in pick-and-place operations. This repository studies trajectory planning for Delta Robots, focusing on smooth motion for the End-Effector while minimizing deviations [1].
+Delta Robots are part of the third generation of industrial robots, have evolved since the 1950s. Their parallel kinematic structure and high-speed capabilities make them ideal for precise tasks, particularly in pick-and-place operations. This repository studies trajectory planning for Delta Robots, focusing on smooth motion for the End-Effector while minimizing deviations. The trajectory-planning problem of a DPR can be tackled using various algorithms such as 5th and 7th order polynomials, Cubic Splines, Higher Order polynomials, 4th, 6th, and 7th order B-Spline, Lame’s Curve, Pythagorean-Hodograph Curves, Particle Swarm Optimization (PSO), Trapezoidal, and etc. Efficient trajectory planning is vital for DPRs successfuly managing their tasks. Smooth paths for the End-Effector (EE) while respecting jerk constraints ensure precise movement, avoiding mechanical stress. Our ambition is to find a good path generated for different applications. 
 
 </br>
 
-<ins>**Algorithms**</ins> 
+# Point-to-Point Movement with 5th Degree Polynomial
 
-The trajectory-planning problem of a DPR can be tackled using various algorithms [3][4][5][6][7].
-- 5th and 7th order polynomials
-- Cubic Splines
-- Higher Order polynomials
-- 4th, 6th, and 7th order B-Spline
-- Lame’s Curve
-- Pythagorean-Hodograph Curves
-- Particle Swarm Optimization (PSO)
-- Trapezoidal Algorithm
-- Adept Cycle 
-
-</br>
-
-<ins>**Importance**</ins> 
-
-Efficient trajectory planning is vital for DPRs successfuly managing their tasks. Smooth paths for the End-Effector (EE) while respecting jerk constraints ensure precise movement, avoiding mechanical stress. Our ambition is to find a good path generated for different applications. 
-
-</br>
-
-<ins>**Forward and Inverse Kinematics**</ins> 
-
-a full report on kinematics of the robot can be found in the following link: [The Following Link]()
-
-![a delta robot](https://howtorobot.com/sites/default/files/2021-09/delta-robot.jpg)
-[reference for the image](https://howtorobot.com/expert-insight/delta-robots)
-
-<a name="section-trajectory-planning"></a>
-## 2 - Theoretical Analysis of Trajectory Plannig Methods
-------
-Trajectory planning generates a time-based sequence of values,
-respecting the imposed constraints, to specify the position and
-orientation of the EE at any given time [8].
-
-</br>
-
-### 2.1 - Point-to-Point Trajectory Planning
-------
-Point-to-Point Trajectory Planning refers to the process of
-generating smooth and coordinated paths that
-involves moving from a starting point to a single target location.
-
-</br>
-
-#### 3-4-5 Interpolating Polynomial
-------
-<ins>**Math:**</ins>
-
-When interpolating between given initial and final values of the joint variable $\theta^I$ and $\theta^F$ respectively, the following can be employed:
+Trajectory planning generates a time-based sequence of values, respecting the imposed constraints, to specify the position and orientation of the EE at any given time. Point-to-Point Trajectory Planning refers to the process of generating smooth and coordinated paths that involves moving from a starting point to a single target location. When interpolating between given initial and final values of the joint variable $\theta^I$ and $\theta^F$ respectively, the following can be employed:
 
 $$\theta(t) = \theta^I + (\theta^F - \theta^I)s(\tau)$$
 
@@ -104,9 +55,7 @@ Here, $\tau$ represents the normalized time, where $\tau = \frac{t}{T} and $T$ d
 
 $$s(\tau) = a\tau^5 + b\tau^4 + c\tau^3 + d\tau^2 + e\tau + f$$
 
-In this context, it is important to note that $s(\tau)$ lies within the range of 0 to 1, and $\tau$ ranges from 0 to 1 as well. 
-
-To establish desired constraints on the generated path, initial and final positions, velocities, and accelerations can be set. By applying the following conditions:
+In this context, it is important to note that $s(\tau)$ lies within the range of 0 to 1, and $\tau$ ranges from 0 to 1 as well. To establish desired constraints on the generated path, initial and final positions, velocities, and accelerations can be set. By applying the following conditions:
 
 $$s(0) = 0, s^\prime(0) = 0, s^{\prime\prime}(0) = 0$$
 
