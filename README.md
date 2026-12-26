@@ -367,6 +367,8 @@ second method: smooth acceleration curve. Another way of imporvemnt is to use p=
 
 that adds up to $5n+1$ constants. and since if we have n polynomials with the order of 4, we're going to get $5n$ constants. in order to add a constant, we can just put one of the polynomials a 5-th order. 
 
+</br>
+
 # Experimental Tests and Implementation
 
 </br>
