@@ -39,10 +39,6 @@
 
 </br>
 
-# Introduction
-
-</br>
-
 Delta Robots are part of the third generation of industrial robots, have evolved since the 1950s. Their parallel kinematic structure and high-speed capabilities make them ideal for precise tasks, particularly in pick-and-place operations. This repository studies trajectory planning for Delta Robots, focusing on smooth motion for the End-Effector while minimizing deviations. The trajectory-planning problem of a DPR can be tackled using various algorithms such as 5th and 7th order polynomials, Cubic Splines, Higher Order polynomials, 4th, 6th, and 7th order B-Spline, Lame’s Curve, Pythagorean-Hodograph Curves, Particle Swarm Optimization (PSO), Trapezoidal, and etc. Efficient trajectory planning is vital for DPRs successfuly managing their tasks. Smooth paths for the End-Effector (EE) while respecting jerk constraints ensure precise movement, avoiding mechanical stress. Our ambition is to find a good path generated for different applications. 
 
 </br>
